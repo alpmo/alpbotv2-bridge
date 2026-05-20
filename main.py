@@ -114,8 +114,12 @@ async def start_slack():
         print(f"📨 [{channel_name}] {msg['sender']}: {text[:60]}")
 
     socket_client.socket_mode_request_listeners.append(handle)
-    await socket_client.connect()
-    print("✅ Slack Socket Mode connected")
+    try:
+        await socket_client.connect()
+        print("✅ Slack Socket Mode connected")
+    except Exception as e:
+        print(f"❌ Socket Mode connection failed: {e}")
+        raise
     
     # Keep alive without blocking
     while True:
